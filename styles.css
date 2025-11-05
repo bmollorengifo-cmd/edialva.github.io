@@ -1,0 +1,123 @@
+/* Variables para colores */
+:root {
+    --color-principal: #007bff; /* Azul vibrante */
+    --color-secundario: #28a745; /* Verde para destacar */
+    --color-fondo: #f8f9fa; /* Gris muy claro */
+    --color-texto: #343a40; /* Negro oscuro para el texto */
+    --color-tarjeta: #ffffff; /* Blanco para los módulos */
+}
+
+/* 1. Estilos Globales y Tipografía */
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+/* 2. Cabecera (Header) */
+header {
+    background-color: var(--color-principal);
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    margin-bottom: 5px;
+}
+
+/* 3. Contenedor Principal (Main) */
+.modulos-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    /* Usamos Grid para organizar los módulos en filas y columnas */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+/* 4. Estilos de Cada Módulo (Section) */
+.modulo {
+    background-color: var(--color-tarjeta);
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    overflow: hidden; /* Para que la imagen quede dentro de los bordes */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.modulo:hover {
+    transform: translateY(-5px); /* Efecto al pasar el ratón */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.modulo > h2 {
+    background-color: var(--color-secundario);
+    color: white;
+    padding: 15px;
+    margin: 0;
+    font-size: 1.5em;
+    text-align: center;
+}
+
+/* 5. Contenido del Módulo (Imagen + Texto) */
+.contenido {
+    padding: 20px;
+    display: flex;
+    flex-direction: column; /* Por defecto apilado */
+    gap: 15px;
+}
+
+.contenido h3 {
+    color: var(--color-principal);
+    margin-top: 0;
+    font-size: 1.2em;
+}
+
+/* 6. Imagen dentro del Módulo */
+.media {
+    text-align: center;
+}
+
+.media img {
+    width: 100%;
+    max-height: 200px; /* Altura máxima para uniformidad */
+    object-fit: cover; /* Asegura que la imagen cubra el área sin deformarse */
+    border-radius: 4px;
+}
+
+/* 7. Pie de Página (Footer) */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--color-texto);
+    color: var(--color-fondo);
+    margin-top: 40px;
+}
+
+/* 8. Media Query para pantallas grandes (opcional, para diseño horizontal) */
+@media (min-width: 768px) {
+    .contenido {
+        flex-direction: row; /* En pantallas grandes, imagen y texto van lado a lado */
+        align-items: flex-start;
+    }
+
+    .media {
+        flex: 1; /* Ocupa una parte del espacio */
+        min-width: 150px;
+    }
+
+    .texto {
+        flex: 2; /* Ocupa más espacio para el texto */
+    }
+
+    .media img {
+        height: auto;
+        max-height: none;
+    }
+}
